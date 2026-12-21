@@ -7,7 +7,7 @@
 <style>
   body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#0F1B2A; color:#FFFFFF; font-family:Arial, Helvetica, sans-serif; }
   .card { text-align:center; padding:32px 28px; max-width:360px; width:90%; background:#16263A; border:1px solid #24384F; border-radius:10px; }
-  .logo { width:180px; height:auto; margin-bottom:20px; background:#FFFFFF; }
+  .logo { width:168px; height:auto; margin-bottom:14px; border-radius:6px; }
   .brand { font-size:12px; letter-spacing:2px; color:#8FBCE3; margin:0 0 14px 0; }
   .num { font-size:24px; font-weight:bold; letter-spacing:0.5px; margin:0 0 20px 0; color:#FFFFFF; }
   .btn { display:inline-block; padding:12px 22px; margin:6px; border-radius:6px; font-size:15px; font-weight:bold; text-decoration:none; cursor:pointer; border:none; }
@@ -18,7 +18,7 @@
 </head>
 <body>
 <div class="card">
-  <img class="logo" src="https://abacussports.github.io/signatures/abacus-logo-badge.jpg" alt="Abacus Sports">
+  <img class="logo" src="https://abacussports.github.io/signatures/sean-logo.png" alt="Abacus powered by ICON Group">
   <p class="brand">ABACUS SPORTS INSTALLATIONS</p>
   <p class="num" id="numDisplay"></p>
   <div>
@@ -29,17 +29,25 @@
 </div>
 <script>
 (function() {
-  var raw = new URLSearchParams(window.location.search).get("n") || "";
+  var params = new URLSearchParams(window.location.search);
+  var raw = params.get("n") || "";
+  var ext = (params.get("ext") || "").replace(/[^0-9]/g, "");
   var digits = raw.replace(/[^0-9]/g, "");
+  var formatted = "";
+  var tel = "";
   if (digits.length === 10) {
-    var formatted = digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
-    var tel = "+1" + digits;
+    formatted = digits.slice(0,3) + "-" + digits.slice(3,6) + "-" + digits.slice(6);
+    tel = "+1" + digits;
   } else if (digits.length === 11 && digits[0] === "1") {
-    var formatted = digits.slice(1,4) + "-" + digits.slice(4,7) + "-" + digits.slice(7);
-    var tel = "+" + digits;
+    formatted = digits.slice(1,4) + "-" + digits.slice(4,7) + "-" + digits.slice(7);
+    tel = "+" + digits;
   } else {
-    var formatted = digits || "No number provided";
-    var tel = digits ? "+" + digits : "";
+    formatted = digits || "No number provided";
+    tel = digits ? "+" + digits : "";
+  }
+  if (tel && ext) {
+    formatted = formatted + " Ext. " + ext;
+    tel = tel + "," + ext;
   }
   document.getElementById("numDisplay").textContent = formatted;
   var callBtn = document.getElementById("callBtn");
